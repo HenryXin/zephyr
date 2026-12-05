@@ -1,0 +1,16 @@
+identifier: t5_47/esp32/procpu
+name: LilyGO T5-4.7 e-Paper PROCPU
+type: mcu
+arch: xtensa
+toolchain:
+  - zephyr
+supported:
+  - gpio
+  - spi
+  - watchdog
+  - uart
+  - pinmux
+  - nvs
+  - wifi
+  - display
+vendor: lilygo

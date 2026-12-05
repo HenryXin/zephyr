@@ -1,0 +1,57 @@
+# Copyright (c) 2026 The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+title: E Ink ED047TC1 parallel e-paper panel
+
+description: |
+  Binding for the E Ink ED047TC1 4.7" 960x540 parallel e-paper panel as used on
+  boards such as the LilyGO T5-4.7 (ESP32-WROVER-E).
+
+  The panel has no SPI command controller. Source/gate timing is driven by the
+  host using an 8-bit parallel data bus plus CKH/STH/CKV control lines. On the
+  T5-4.7, panel mode and high-voltage rail enables are latched through a
+  74HCT4094 shift register (cfg-data / cfg-clock / cfg-strobe).
+
+  Initial Zephyr support targets monochrome clear/fill. Full grayscale and a
+  faster SoC-specific data path (e.g. ESP32 I2S LCD mode) are follow-ups.
+
+compatible: "eink,ed047tc1"
+
+include: [display-controller.yaml, base.yaml]
+
+properties:
+  cfg-data-gpios:
+    type: phandle-array
+    required: true
+    description: 74HCT4094 serial data input (board power/mode latch).
+
+  cfg-clock-gpios:
+    type: phandle-array
+    required: true
+    description: 74HCT4094 shift clock.
+
+  cfg-strobe-gpios:
+    type: phandle-array
+    required: true
+    description: 74HCT4094 parallel output strobe / latch.
+
+  ckv-gpios:
+    type: phandle-array
+    required: true
+    description: Gate clock (CKV). Datasheet fckv max 200 kHz.
+
+  sth-gpios:
+    type: phandle-array
+    required: true
+    description: Source start / XSTL pulse (STH).
+
+  ckh-gpios:
+    type: phandle-array
+    required: true
+    description: Source data clock (CKH / XCL).
+
+  data-gpios:
+    type: phandle-array
+    required: true
+    description: |
+      Eight GPIOs for D0..D7 in order (D0 first). Must list exactly 8 entries.

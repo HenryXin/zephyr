@@ -1,0 +1,17 @@
+sample:
+  name: LilyGO T5-4.7 ED047TC1 draw demo
+common:
+  tags:
+    - display
+    - shield
+  filter:
+    - dt_compat_enabled("eink,ed047tc1")
+tests:
+  sample.board.lilygo.t5_47_epd:
+    platform_allow:
+      - t5_47/esp32/procpu
+    harness: console
+    harness_config:
+      type: one_line
+      regex:
+        - "ED047 draw demo done"

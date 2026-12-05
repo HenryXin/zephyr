@@ -1,0 +1,22 @@
+# Copyright (c) 2026 The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config ED047TC1
+	bool "E Ink ED047TC1 parallel e-paper"
+	default y
+	depends on DT_HAS_EINK_ED047TC1_ENABLED
+	select GPIO
+	help
+	  Enable the ED047TC1 parallel e-paper driver.
+
+	  On ESP32 the 8-bit data bus and CKH are driven by I2S1 in LCD mode
+	  with DMA. Other SoCs bit-bang the bus with GPIO. Grayscale LUTs are
+	  not included yet.
+
+config ED047TC1_QUICK_REDRAW
+	bool "Redraw later mono frames without a full clear"
+	depends on ED047TC1
+	help
+	  After the first monochrome image, later full-frame writes skip the
+	  black/white clear cycles and drive white pixels as well as black.
+	  Use this for a short animation. Contrast is lower than a full clear.
