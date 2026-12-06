@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+board:
+  name: unkown_lpc114devkit
+  full_name: PROPIX PowerMCU NanoM0-LPC1114
+  vendor: others
+  socs:
+    - name: lpc1114

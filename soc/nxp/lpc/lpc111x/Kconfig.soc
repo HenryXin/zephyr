@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config SOC_SERIES_LPC111X
+	bool
+	select SOC_FAMILY_LPC
+
+config SOC_SERIES
+	default "lpc111x" if SOC_SERIES_LPC111X
+
+config SOC_LPC1114
+	bool
+	select SOC_SERIES_LPC111X
+
+config SOC
+	default "lpc1114" if SOC_LPC1114

@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+if SOC_SERIES_LPC111X
+
+config NUM_IRQS
+	# LPC111X.pdf section 7.5.1: the NVIC supports 32 vectored interrupts.
+	default 32
+
+config SYS_CLOCK_HW_CYCLES_PER_SEC
+	default $(dt_node_int_prop_int,/cpus/cpu@0,clock-frequency)
+
+# The LPC family selects CLOCK_CONTROL. The IRC and the board crystal
+# are fixed-clock nodes, so the fixed-rate clock driver supplies the
+# library sources.
+config CLOCK_CONTROL_FIXED_RATE_CLOCK
+	default y
+
+endif # SOC_SERIES_LPC111X

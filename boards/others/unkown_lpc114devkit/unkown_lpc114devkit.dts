@@ -1,0 +1,68 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/dts-v1/;
+
+#include <freq.h>
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include <nxp/lpc/lpc111x/lpc1114.dtsi>
+
+/*
+ * Hardware is the PROPIX / PowerMCU NanoM0 kit, drawing NanoM0.
+ * Schematic title block: PROPIX electronic, size B, number NanoM0.
+ * U1 is an LPC1114 in the LQFP48 pinout.
+ * Y1 is 12 MHz on XTALIN (pin 6) and XTALOUT (pin 7). C17 and C18
+ * are 20 pF. LD1 is on PIO1_8 (pin 9) through R1 (1 kOhm). LD2 is
+ * on PIO0_1 (pin 4) through R2 (1 kOhm). The 3V3 net is on the
+ * resistor side of each LED, so the pin turns the LED on by sinking.
+ * S1 resets PIO0_0 (pin 3). PIO1_7/TXD is pin 47 (J2-20) and
+ * PIO1_6/RXD is pin 46 (J2-17).
+ * The CPU stays on the 12 MHz IRC (LPC111X.pdf 7.16.1.1).
+ */
+
+/ {
+	model = "PROPIX PowerMCU NanoM0-LPC1114";
+	compatible = "unkown-lpc114devkit";
+
+	chosen {
+		zephyr,sram = &sram0;
+		zephyr,flash = &flash0;
+		zephyr,console = &uart0;
+		zephyr,shell-uart = &uart0;
+	};
+
+	aliases {
+		led0 = &ld1;
+		led1 = &ld2;
+	};
+
+	clocks {
+		/*
+		 * NanoM0 schematic: Y1, 12 MHz, 20 pF loads. This is not
+		 * the reset clock.
+		 */
+		xtal: xtal {
+			compatible = "fixed-clock";
+			#clock-cells = <0>;
+			clock-frequency = <DT_FREQ_M(12)>;
+		};
+	};
+
+	leds {
+		compatible = "gpio-leds";
+
+		ld1: ld1 {
+			gpios = <&gpio1 8 GPIO_ACTIVE_LOW>;
+		};
+
+		ld2: ld2 {
+			gpios = <&gpio0 1 GPIO_ACTIVE_LOW>;
+		};
+	};
+};
+
+&uart0 {
+	status = "okay";
+};

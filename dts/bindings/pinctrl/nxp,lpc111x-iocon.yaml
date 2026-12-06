@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: NXP LPC111x I/O configuration block
+
+compatible: "nxp,lpc111x-iocon"
+
+include: base.yaml
+
+properties:
+  reg:
+    required: true

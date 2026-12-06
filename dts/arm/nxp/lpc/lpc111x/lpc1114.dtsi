@@ -1,0 +1,131 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <arm/armv6-m.dtsi>
+#include <mem.h>
+#include <freq.h>
+
+/ {
+	cpus {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		cpu0: cpu@0 {
+			compatible = "arm,cortex-m0";
+			reg = <0>;
+			device_type = "cpu";
+			/*
+			 * LPC111X.pdf 7.16.1.1: after any reset the IRC is the
+			 * clock source. Its nominal frequency is 12 MHz.
+			 */
+			clock-frequency = <DT_FREQ_M(12)>;
+		};
+	};
+
+	sram0: memory@10000000 {
+		compatible = "mmio-sram";
+		/* LPC111X.pdf Fig 14: 8 kB SRAM for LPC1114/302 at 0x10000000. */
+		reg = <0x10000000 DT_SIZE_K(8)>;
+	};
+
+	clocks {
+		/*
+		 * LPC111X.pdf 7.16.1.1: after reset the IRC is the clock.
+		 * Its nominal frequency is 12 MHz.
+		 */
+		irc: irc {
+			compatible = "fixed-clock";
+			#clock-cells = <0>;
+			clock-frequency = <DT_FREQ_M(12)>;
+		};
+	};
+
+	soc {
+		flash0: flash@0 {
+			compatible = "soc-nv-flash";
+			/* LPC111X.pdf Fig 14: 32 kB flash for LPC1114 at 0x0. */
+			reg = <0x00000000 DT_SIZE_K(32)>;
+		};
+
+		/* UM10398 Table 7. SYSCON base 0x40048000. */
+		syscon: syscon@40048000 {
+			compatible = "nxp,lpc111x-syscon";
+			reg = <0x40048000 0x400>;
+		};
+
+		/* UM10398 Table 56. IOCON base 0x40044000. LPC1100L map. */
+		iocon: iocon@40044000 {
+			compatible = "nxp,lpc111x-iocon";
+			reg = <0x40044000 0x100>;
+		};
+
+		/*
+		 * UM10398 Table 184. UART base 0x40008000.
+		 * Table 55: UART interrupt is 21.
+		 * current-speed follows example 2 in section 13.5.15.1.2,
+		 * which is 115200 baud from a 12 MHz UART_PCLK.
+		 */
+		uart0: uart@40008000 {
+			compatible = "nxp,lpc111x-uart";
+			reg = <0x40008000 0x58>;
+			interrupts = <21 3>;
+			clocks = <&irc>;
+			syscon = <&syscon>;
+			iocon = <&iocon>;
+			current-speed = <115200>;
+			status = "disabled";
+		};
+
+		/* UM10398 Table 173. One GPIO port every 0x10000. */
+		gpio0: gpio@50000000 {
+			compatible = "nxp,lpc111x-gpio";
+			reg = <0x50000000 0x10000>;
+			interrupts = <31 3>;
+			gpio-controller;
+			#gpio-cells = <2>;
+			ngpios = <12>;
+			syscon = <&syscon>;
+			iocon = <&iocon>;
+		};
+
+		gpio1: gpio@50010000 {
+			compatible = "nxp,lpc111x-gpio";
+			reg = <0x50010000 0x10000>;
+			interrupts = <30 3>;
+			gpio-controller;
+			#gpio-cells = <2>;
+			ngpios = <12>;
+			syscon = <&syscon>;
+			iocon = <&iocon>;
+		};
+
+		gpio2: gpio@50020000 {
+			compatible = "nxp,lpc111x-gpio";
+			reg = <0x50020000 0x10000>;
+			interrupts = <29 3>;
+			gpio-controller;
+			#gpio-cells = <2>;
+			ngpios = <12>;
+			syscon = <&syscon>;
+			iocon = <&iocon>;
+		};
+
+		gpio3: gpio@50030000 {
+			compatible = "nxp,lpc111x-gpio";
+			reg = <0x50030000 0x10000>;
+			interrupts = <28 3>;
+			gpio-controller;
+			#gpio-cells = <2>;
+			ngpios = <6>;
+			syscon = <&syscon>;
+			iocon = <&iocon>;
+		};
+	};
+};
+
+&nvic {
+	/* LPC111X.pdf 7.5.1: four programmable interrupt priority levels. */
+	arm,num-irq-priority-bits = <2>;
+};

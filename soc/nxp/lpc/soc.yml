@@ -9,6 +9,9 @@ family:
     - name: lpc11u66
     - name: lpc11u67
     - name: lpc11u68
+  - name: lpc111x
+    socs:
+    - name: lpc1114
   - name: lpc51u68
     socs:
     - name: lpc51u68

@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: NXP LPC111x GPIO port
+
+compatible: "nxp,lpc111x-gpio"
+
+include: [gpio-controller.yaml, base.yaml]
+
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    required: true
+
+  ngpios:
+    required: true
+
+  syscon:
+    type: phandle
+    required: true
+    description: LPC111x SYSCON block that gates the GPIO and IOCON clocks.
+
+  iocon:
+    type: phandle
+    required: true
+    description: LPC111x IOCON block for this port's pins.
+
+gpio-cells:
+  - pin
+  - flags

@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: NXP LPC111x UART
+
+compatible: "nxp,lpc111x-uart"
+
+include: [uart-controller.yaml, base.yaml]
+
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    required: true
+
+  current-speed:
+    required: true
+
+  clocks:
+    type: phandle-array
+    required: true
+
+  syscon:
+    type: phandle
+    required: true
+    description: LPC111x SYSCON block that gates the UART clock.
+
+  iocon:
+    type: phandle
+    required: true
+    description: LPC111x IOCON block. RXD is PIO1_6 and TXD is PIO1_7.

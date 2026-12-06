@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config UART_LPC111X
+	bool "LPC111x UART driver"
+	default y
+	depends on DT_HAS_NXP_LPC111X_UART_ENABLED
+	select SERIAL_HAS_DRIVER
+	help
+	  Enable the UART driver for the LPC111x series. The driver polls.
