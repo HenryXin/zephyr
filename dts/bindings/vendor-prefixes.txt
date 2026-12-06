@@ -90,6 +90,7 @@ asahi-kasei	Asahi Kasei Corp.
 asc	All Sensors Corporation
 asmedia	ASMedia Technology Inc.
 aspeed	ASPEED Technology Inc.
+asrmicro	ASR Microelectronics Co., Ltd.
 asus	AsusTek Computer Inc.
 atlas	Atlas Scientific LLC
 atmarktechno	Atmark Techno, Inc.

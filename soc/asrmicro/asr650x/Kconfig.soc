@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config SOC_FAMILY_ASR650X
+	bool
+
+config SOC_SERIES_ASR650X
+	bool
+	select SOC_FAMILY_ASR650X
+
+config SOC_ASR6501
+	bool
+	select SOC_SERIES_ASR650X
+
+config SOC_FAMILY
+	default "asr650x" if SOC_FAMILY_ASR650X
+
+config SOC_SERIES
+	default "asr650x" if SOC_SERIES_ASR650X
+
+config SOC
+	default "asr6501" if SOC_ASR6501

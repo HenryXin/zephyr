@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+family:
+  - name: asr650x
+    series:
+      - name: asr650x
+        socs:
+          - name: asr6501

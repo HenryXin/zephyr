@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config UART_ASR650X
+	bool "ASR650x SCB UART driver"
+	default y
+	depends on DT_HAS_ASRMICRO_SCB_UART_ENABLED
+	select SERIAL_HAS_DRIVER
+	help
+	  Polling driver for the SCB UART on ASR6501. Register offsets and the
+	  console pin assignment come from the Heltec CubeCell PSoC Creator
+	  project for this chip.

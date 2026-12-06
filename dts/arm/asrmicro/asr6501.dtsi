@@ -1,0 +1,63 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <arm/armv6-m.dtsi>
+#include <mem.h>
+#include <freq.h>
+
+/ {
+	cpus {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		cpu0: cpu@0 {
+			compatible = "arm,cortex-m0+";
+			reg = <0>;
+			device_type = "cpu";
+			/* CubeCell cyfitter.h: CYDEV_BCLK__SYSCLK__HZ 48000000 */
+			clock-frequency = <DT_FREQ_M(48)>;
+		};
+	};
+
+	sram0: memory@20000000 {
+		compatible = "mmio-sram";
+		reg = <0x20000000 DT_SIZE_K(16)>;
+	};
+
+	soc {
+		compatible = "simple-bus";
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges;
+
+		flash_controller: flash-controller@40100000 {
+			compatible = "asrmicro,flash-controller";
+			reg = <0x40100000 0x100>;
+			#address-cells = <1>;
+			#size-cells = <1>;
+			ranges;
+
+			flash0: flash@0 {
+				compatible = "soc-nv-flash";
+				reg = <0x00000000 DT_SIZE_K(128)>;
+				erase-block-size = <256>;
+				write-block-size = <256>;
+			};
+		};
+
+		uart1: uart@40250000 {
+			compatible = "asrmicro,scb-uart";
+			reg = <0x40250000 0x400>;
+			interrupts = <8 0>;
+			/* HFCLK the CubeCell design runs. Reset IMO trim is not programmed here. */
+			clock-frequency = <DT_FREQ_M(48)>;
+			status = "disabled";
+		};
+	};
+};
+
+&nvic {
+	arm,num-irq-priority-bits = <2>;
+};

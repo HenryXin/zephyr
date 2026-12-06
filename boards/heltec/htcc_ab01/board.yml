@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+boards:
+  - name: htcc_ab01
+    full_name: HTCC-AB01
+    vendor: heltec
+    socs:
+      - name: asr6501

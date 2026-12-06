@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: Heltec CubeCell HTCC-AB01
+
+compatible: "heltec,htcc-ab01"
+
+include: base.yaml
+
+properties:
+  model:
+    type: string
+    required: true
