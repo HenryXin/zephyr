@@ -1,0 +1,9 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+if BOARD_NANOPI_NEO
+
+configdefault ETH_DRIVER
+	default y if DT_HAS_ALLWINNER_SUN8I_H3_EMAC_ENABLED
+
+endif

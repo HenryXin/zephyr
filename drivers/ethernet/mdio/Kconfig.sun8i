@@ -1,0 +1,18 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config MDIO_SUN8I_EMAC
+	bool "Allwinner H3 EMAC MDIO driver"
+	default y
+	depends on DT_HAS_ALLWINNER_SUN8I_H3_MDIO_ENABLED
+	help
+	  MDIO bus for the Allwinner H3 EMAC. The MAC driver gates the
+	  clocks and selects the internal PHY before this bus inits.
+
+config MDIO_SUN8I_EMAC_INIT_PRIORITY
+	int "Allwinner H3 EMAC MDIO init priority"
+	default ETH_INIT_PRIORITY
+	depends on MDIO_SUN8I_EMAC
+	help
+	  Same value as the EMAC and PHY drivers. Within that priority
+	  the devicetree order is the MAC, then this bus, then the PHY.

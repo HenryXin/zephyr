@@ -105,6 +105,8 @@ Libraries / Subsystems
   * Added the :ref:`STUN <stun_interface>` library, a codec for the messages of
     :rfc:`8489` with the attributes of ICE (:rfc:`8445`): parsing, building,
     MESSAGE-INTEGRITY, FINGERPRINT and the address attributes.
+  * Allwinner H3 EMAC (:dtcompatible:`allwinner,sun8i-h3-emac`) drives the
+    on-chip 10/100 PHY. NanoPi NEO enables it for the onboard RJ45.
 
   * Ethernet bridge
 

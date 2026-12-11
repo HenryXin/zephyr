@@ -59,6 +59,14 @@
 		#address-cells = <1>;
 		#size-cells = <1>;
 
+		syscon: system-control@1c00000 {
+			reg = <0x01c00000 0x1000>;
+		};
+
+		ccu: clock-controller@1c20000 {
+			reg = <0x01c20000 0x400>;
+		};
+
 		uart0: uart@1c28000 {
 			compatible = "ns16550", "snps,dw-apb-uart";
 			reg = <0x01c28000 0x400>;
@@ -97,6 +105,35 @@
 				      IRQ_DEFAULT_PRIORITY>;
 			clock-frequency = <DT_FREQ_M(24)>;
 			status = "disabled";
+		};
+
+		emac: ethernet@1c30000 {
+			compatible = "allwinner,sun8i-h3-emac";
+			reg = <0x01c30000 0x10000>;
+			interrupts = <GIC_SPI 82 IRQ_TYPE_LEVEL
+				      IRQ_DEFAULT_PRIORITY>;
+			phy-handle = <&int_mii_phy>;
+			phy-connection-type = "mii";
+			syscon = <&syscon>;
+			ccu = <&ccu>;
+			status = "disabled";
+
+			emac_mdio: mdio {
+				compatible = "allwinner,sun8i-h3-mdio";
+				#address-cells = <1>;
+				#size-cells = <0>;
+				status = "disabled";
+
+				int_mii_phy: ethernet-phy@1 {
+					compatible = "ethernet-phy";
+					reg = <1>;
+					default-speeds = "10BASE Half-Duplex",
+							 "10BASE Full-Duplex",
+							 "100BASE Half-Duplex",
+							 "100BASE Full-Duplex";
+					status = "disabled";
+				};
+			};
 		};
 
 		gic: interrupt-controller@1c81000 {

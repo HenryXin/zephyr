@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: Allwinner H3 EMAC MDIO bus
+
+compatible: "allwinner,sun8i-h3-mdio"
+
+include: [mdio-controller.yaml]

@@ -1,0 +1,31 @@
+# Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+menuconfig ETH_SUN8I_EMAC
+	bool "Allwinner H3 EMAC driver"
+	default y
+	depends on DT_HAS_ALLWINNER_SUN8I_H3_EMAC_ENABLED
+	select ETH_PHY_DRIVER
+	select MDIO
+	select CACHE_MANAGEMENT if DCACHE
+	help
+	  Ethernet driver for the Allwinner H3 EMAC and its internal
+	  10/100 PHY. The MAC register map is the H3 EMAC, not the
+	  Synopsys DesignWare MAC.
+
+if ETH_SUN8I_EMAC
+
+config ETH_SUN8I_EMAC_RX_THREAD_STACK_SIZE
+	int "RX thread stack size"
+	default 2048
+	help
+	  Stack size for the thread that copies received frames into
+	  network packets.
+
+config ETH_SUN8I_EMAC_RX_THREAD_PRIO
+	int "RX thread priority"
+	default 2
+	help
+	  Preemptible priority of the receive thread.
+
+endif # ETH_SUN8I_EMAC

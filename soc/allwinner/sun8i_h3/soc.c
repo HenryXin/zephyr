@@ -22,6 +22,18 @@ static const struct arm_mmu_region mmu_regions[] = {
 	MMU_REGION_FLAT_ENTRY("gic", 0x01c81000, 0x3000, MT_STRONGLY_ORDERED | MPERM_R | MPERM_W),
 
 	MMU_REGION_FLAT_ENTRY("uart", 0x01c28000, 0x1000, MT_DEVICE | MPERM_R | MPERM_W),
+
+	/* System control EMAC clock register at offset 0x30. */
+	MMU_REGION_FLAT_ENTRY("syscon", 0x01c00000, 0x1000, MT_DEVICE | MPERM_R | MPERM_W),
+
+	/*
+	 * CCU is 1 KiB. A page is 4 KiB, so this also covers the PIO and
+	 * timer blocks that share the page. Those are not used here.
+	 */
+	MMU_REGION_FLAT_ENTRY("ccu", 0x01c20000, 0x1000, MT_DEVICE | MPERM_R | MPERM_W),
+
+	/* EMAC, datasheet 0x01C30000-0x01C3FFFF. */
+	MMU_REGION_FLAT_ENTRY("emac", 0x01c30000, 0x10000, MT_DEVICE | MPERM_R | MPERM_W),
 };
 
 const struct arm_mmu_config mmu_config = {

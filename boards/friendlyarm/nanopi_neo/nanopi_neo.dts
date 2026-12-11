@@ -33,3 +33,17 @@
 	current-speed = <115200>;
 	status = "okay";
 };
+
+&emac {
+	allwinner,leds-active-low;
+	zephyr,random-mac-address;
+	status = "okay";
+};
+
+&emac_mdio {
+	status = "okay";
+};
+
+&int_mii_phy {
+	status = "okay";
+};

@@ -13,7 +13,7 @@ Hardware
 
 - Allwinner H3 (quad-core Cortex-A7, up to 1.2 GHz)
 - 256MB or 512MB DDR3 SDRAM
-- 10/100M Ethernet
+- 10/100M Ethernet (H3 internal PHY wired to the onboard jack)
 - MicroSD slot
 - USB Type-A host and MicroUSB OTG/power
 - Debug UART0 (4-pin header, 115200 8N1)

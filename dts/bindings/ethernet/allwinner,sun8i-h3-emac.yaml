@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: Allwinner H3 EMAC
+
+compatible: "allwinner,sun8i-h3-emac"
+
+include: [ethernet-controller.yaml]
+
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    required: true
+
+  phy-handle:
+    required: true
+
+  phy-connection-type:
+    required: true
+
+  syscon:
+    type: phandle
+    required: true
+    description: |
+      System control block. EMAC_EPHY_CLK_REG is at offset 0x30.
+
+  ccu:
+    type: phandle
+    required: true
+    description: |
+      Clock control unit. The driver gates the EMAC and EPHY bus
+      clocks and deasserts their resets in this block.
+
+  allwinner,leds-active-low:
+    type: boolean
+    description: |
+      The internal PHY link and speed LEDs are active low.
