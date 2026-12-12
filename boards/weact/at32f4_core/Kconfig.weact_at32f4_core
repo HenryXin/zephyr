@@ -1,0 +1,5 @@
+# Copyright (c) 2026 The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config BOARD_WEACT_AT32F4_CORE
+	select SOC_AT32F403ACGU7

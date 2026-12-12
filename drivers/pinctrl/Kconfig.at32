@@ -1,0 +1,9 @@
+# Copyright (c) 2026 The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config PINCTRL_AT32
+	bool "Artery AT32 pin controller driver"
+	default y
+	depends on DT_HAS_ARTERY_AT32_PINCTRL_ENABLED
+	help
+	  Enable the Artery AT32 IOMUX/GPIO pin controller driver.

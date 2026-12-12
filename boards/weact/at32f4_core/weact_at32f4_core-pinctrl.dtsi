@@ -1,0 +1,32 @@
+/*
+ * Copyright (c) 2026 The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <zephyr/dt-bindings/pinctrl/at32f403a-pinctrl.h>
+
+&pinctrl {
+	usart1_default: usart1_default {
+		group1 {
+			pinmux = <USART1_TX_PA9>;
+			drive-strength = "stronger";
+		};
+
+		group2 {
+			pinmux = <USART1_RX_PA10>;
+			bias-pull-up;
+		};
+	};
+
+	usart2_default: usart2_default {
+		group1 {
+			pinmux = <USART2_TX_PA2>;
+			drive-strength = "stronger";
+		};
+
+		group2 {
+			pinmux = <USART2_RX_PA3>;
+			bias-pull-up;
+		};
+	};
+};

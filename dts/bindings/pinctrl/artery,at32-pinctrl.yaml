@@ -1,0 +1,47 @@
+# Copyright (c) 2026 The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+title: Artery AT32 Pin Controller (IOMUX Model)
+
+description: |
+  Singleton pin controller node for Artery AT32 MCUs using the IOMUX/GPIO
+  pin configuration model.
+
+compatible: "artery,at32-pinctrl"
+
+include: base.yaml
+
+properties:
+  reg:
+    required: true
+
+child-binding:
+  description: |
+    Each child node defines the pin configuration for a device pinctrl state.
+  child-binding:
+    description: |
+      Grandchild nodes group pins sharing the same electrical configuration.
+    include:
+      - name: pincfg-node.yaml
+        property-allowlist:
+          - drive-push-pull
+          - drive-open-drain
+          - bias-disable
+          - bias-pull-down
+          - bias-pull-up
+
+    properties:
+      pinmux:
+        required: true
+        type: array
+        description: |
+          Array of AT32 pinmux cells encoded with AT32_PINMUX / AT32_PINMUX_IOMUX.
+
+      drive-strength:
+        type: string
+        default: "stronger"
+        enum:
+          - "moderate"
+          - "stronger"
+        description: |
+          Output drive strength for MUX/output pins (AT32 CFGLR/CFGHR drive bits).

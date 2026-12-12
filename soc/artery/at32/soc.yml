@@ -1,0 +1,9 @@
+# Copyright (c) 2026 The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+family:
+  - name: artery_at32
+    series:
+      - name: at32f403a
+        socs:
+          - name: at32f403acgu7

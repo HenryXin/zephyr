@@ -1,0 +1,9 @@
+# Copyright (c) 2026 The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config CLOCK_CONTROL_AT32
+	bool "Artery AT32 CRM clock controller driver"
+	default y
+	depends on DT_HAS_ARTERY_AT32_CRM_ENABLED
+	help
+	  Enable the Artery AT32 Clock and Reset Management (CRM) driver.

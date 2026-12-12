@@ -1,0 +1,18 @@
+# Copyright (c) 2026 The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config SOC_SERIES_AT32F403A
+	bool
+	select SOC_FAMILY_ARTERY_AT32
+	help
+	  Enable support for Artery Technology AT32F403A MCU series
+
+config SOC_SERIES
+	default "at32f403a" if SOC_SERIES_AT32F403A
+
+config SOC_AT32F403ACGU7
+	bool
+	select SOC_SERIES_AT32F403A
+
+config SOC
+	default "at32f403acgu7" if SOC_AT32F403ACGU7

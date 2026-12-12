@@ -1,0 +1,16 @@
+# Copyright (c) 2026 The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+identifier: weact_at32f4_core
+name: WeAct Studio AT32F403A Core Board
+type: mcu
+arch: arm
+toolchain:
+  - zephyr
+  - gnuarmemb
+ram: 96
+flash: 1024
+supported:
+  - gpio
+  - uart
+vendor: weact

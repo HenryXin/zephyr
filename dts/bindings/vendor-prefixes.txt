@@ -85,6 +85,7 @@ arm	ARM Ltd.
 armadeus	ARMadeus Systems SARL
 armfly	Armfly
 arrow	Arrow Electronics
+artery	Artery Technology
 artesyn	Artesyn Embedded Technologies Inc.
 asahi-kasei	Asahi Kasei Corp.
 asc	All Sensors Corporation

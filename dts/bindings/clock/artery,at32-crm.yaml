@@ -1,0 +1,27 @@
+# Copyright (c) 2026 The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+title: Artery AT32 CRM (Clock and Reset Management)
+
+description: |
+  Artery AT32 Clock and Reset Management (CRM) peripheral controlling
+  system clocks, PLL multipliers, bus dividers, and peripheral clock gates.
+
+compatible: "artery,at32-crm"
+
+include: [clock-controller.yaml, base.yaml]
+
+properties:
+  reg:
+    required: true
+
+  "#clock-cells":
+    const: 1
+
+  hext-frequency:
+    type: int
+    default: 8000000
+    description: External high-speed crystal (HEXT) frequency in Hz.
+
+clock-cells:
+  - id
