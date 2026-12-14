@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+if SOC_CH32X035
+
+# startup_ch32x035.S lists vectors through TIM3_IRQn (54). The reset
+# entry is two instructions, so the table needs 53 handler words.
+config VECTOR_TABLE_SIZE
+	default 53
+
+config NUM_IRQS
+	default 55
+
+endif # SOC_CH32X035

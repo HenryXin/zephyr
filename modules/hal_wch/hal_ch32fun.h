@@ -50,6 +50,16 @@
 #include <ch32fun.h>
 #endif /* defined(CONFIG_SOC_SERIES_QINGKE_V4C) */
 
+#if defined(CONFIG_SOC_SERIES_CH32X03X)
+#define CH32X03x 1
+/* ch32x03xhw.h defines BIT_MASK as a WWDG constant and clobbers Zephyr's. */
+#pragma push_macro("BIT_MASK")
+#undef BIT_MASK
+#include <ch32fun.h>
+#undef BIT_MASK
+#pragma pop_macro("BIT_MASK")
+#endif /* defined(CONFIG_SOC_SERIES_CH32X03X) */
+
 #if defined(CONFIG_SOC_SERIES_QINGKE_V4F)
 #define CH32V30x 1
 #if defined(CONFIG_SOC_CH32V303)

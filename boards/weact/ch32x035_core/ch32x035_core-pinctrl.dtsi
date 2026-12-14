@@ -1,0 +1,23 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <zephyr/dt-bindings/pinctrl/ch32x035-pinctrl.h>
+
+&pinctrl {
+	/* PA2/TX2 and PA3/RX2, datasheet default USART2 pins. No AFIO remap. */
+	usart2_default: usart2_default {
+		group1 {
+			pinmux = <USART2_TX_PA2>;
+			output-high;
+			drive-push-pull;
+			slew-rate = "max-speed-50mhz";
+		};
+
+		group2 {
+			pinmux = <USART2_RX_PA3>;
+			bias-pull-up;
+		};
+	};
+};

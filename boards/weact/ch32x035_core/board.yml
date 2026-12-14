@@ -1,0 +1,6 @@
+board:
+  name: ch32x035_core
+  full_name: WeActStudio CH32X035CoreBoard
+  vendor: weact
+  socs:
+    - name: ch32x035

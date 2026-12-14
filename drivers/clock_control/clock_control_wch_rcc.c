@@ -62,9 +62,17 @@
 #endif
 #elif DT_NODE_HAS_COMPAT(DT_INST_CLOCKS_CTLR(0), wch_ch32v00x_hse_clock)
 #define WCH_RCC_SRC_IS_HSE 1
-#elif DT_NODE_HAS_COMPAT(DT_INST_CLOCKS_CTLR(0), wch_ch32v00x_hsi_clock)
+#elif DT_NODE_HAS_COMPAT(DT_INST_CLOCKS_CTLR(0), wch_ch32v00x_hsi_clock) || \
+	DT_NODE_HAS_COMPAT(DT_INST_CLOCKS_CTLR(0), wch_ch32x035_hsi_clock)
 #define WCH_RCC_SRC_IS_HSI 1
 #endif
+
+/*
+ * CH32X035 SYSCLK is the 48 MHz HSI. RSTSCKR holds reset flags only, CTLR has
+ * no clock-security bit, and CFGR0 programs the AHB prescaler rather than a
+ * clock switch.
+ */
+#define WCH_RCC_SRC_IS_X035_HSI DT_NODE_HAS_COMPAT(DT_INST_CLOCKS_CTLR(0), wch_ch32x035_hsi_clock)
 
 #if defined(CONFIG_DT_HAS_WCH_CH32V20X_30X_PLL_CLOCK_ENABLED)
 #if defined(CONFIG_SOC_CH32V305) || defined(CONFIG_SOC_CH32V307) || defined(CONFIG_SOC_CH32V317)
@@ -166,6 +174,15 @@ static void clock_control_wch_rcc_setup_flash(void)
 	} else {
 		latency = FLASH_ACTLR_LATENCY_2;
 	}
+#elif defined(CONFIG_SOC_CH32X035)
+	/* system_ch32x035.c: 8/12 MHz -> 0, 16/24 MHz -> 1, 48 MHz -> 2. */
+	if (WCH_RCC_SYSCLK <= 12000000) {
+		latency = FLASH_ACTLR_LATENCY_0;
+	} else if (WCH_RCC_SYSCLK <= 24000000) {
+		latency = FLASH_ACTLR_LATENCY_1;
+	} else {
+		latency = FLASH_ACTLR_LATENCY_2;
+	}
 #else
 #error Unrecognised SOC family
 #endif
@@ -242,6 +259,17 @@ static int clock_control_wch_rcc_init(const struct device *dev)
 {
 	clock_control_wch_rcc_setup_flash();
 
+#if WCH_RCC_SRC_IS_X035_HSI
+	RCC->CTLR |= RCC_HSION;
+	while ((RCC->CTLR & RCC_HSIRDY) == 0) {
+	}
+
+	/* HCLK = SYSCLK = APB1 */
+	RCC->CFGR0 = (RCC->CFGR0 & ~RCC_HPRE) | RCC_HPRE_DIV1;
+
+	return 0;
+#endif
+
 #if WCH_RCC_SRC_IS_H41X_PLL
 	clock_control_wch_h41x_init_480m();
 
@@ -266,7 +294,8 @@ static int clock_control_wch_rcc_init(const struct device *dev)
 	while ((RCC->RSTSCKR & RCC_LSIRDY) == 0) {
 	}
 
-	if (IS_ENABLED(CONFIG_DT_HAS_WCH_CH32V00X_HSI_CLOCK_ENABLED)) {
+	if (IS_ENABLED(CONFIG_DT_HAS_WCH_CH32V00X_HSI_CLOCK_ENABLED) ||
+	    IS_ENABLED(CONFIG_DT_HAS_WCH_CH32X035_HSI_CLOCK_ENABLED)) {
 		RCC->CTLR |= RCC_HSION;
 		while ((RCC->CTLR & RCC_HSIRDY) == 0) {
 		}
@@ -294,7 +323,7 @@ static int clock_control_wch_rcc_init(const struct device *dev)
 		} else if (IS_ENABLED(WCH_RCC_PLL_SRC_IS_HSI)) {
 			RCC->CFGR0 &= ~RCC_PLLSRC;
 		}
-#if defined(RCC_PLLMULL)
+#if defined(CONFIG_DT_HAS_WCH_CH32V20X_30X_PLL_CLOCK_ENABLED) && defined(RCC_PLLMULL)
 		const struct clock_control_wch_rcc_config *config = dev->config;
 		uint8_t pllmul = 0x0; /* Default Reset Value */
 

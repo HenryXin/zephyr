@@ -1,0 +1,13 @@
+identifier: ch32x035_core
+name: WeActStudio CH32X035CoreBoard
+type: mcu
+arch: riscv
+toolchain:
+  - cross-compile
+  - zephyr
+ram: 20
+flash: 62
+supported:
+  - gpio
+  - uart
+vendor: weact

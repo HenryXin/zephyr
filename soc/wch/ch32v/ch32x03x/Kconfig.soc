@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config SOC_SERIES_CH32X03X
+	bool
+	select SOC_FAMILY_CH32V
+
+config SOC_SERIES
+	default "ch32x03x" if SOC_SERIES_CH32X03X
+
+rsource "Kconfig.soc.*"

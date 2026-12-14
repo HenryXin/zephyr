@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: WCH CH32X035 internal 48 MHz HSI clock
+
+compatible: "wch,ch32x035-hsi-clock"
+
+include: [fixed-clock.yaml]
